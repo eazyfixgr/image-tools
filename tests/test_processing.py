@@ -21,7 +21,8 @@ class ProcessingTests(unittest.TestCase):
     def setUp(self):
         self.temporary = tempfile.TemporaryDirectory(prefix="image-tools-test-")
         self.addCleanup(self.temporary.cleanup)
-        self.directory = Path(self.temporary.name)
+        # Windows runners expose TEMP through an 8.3 alias; compare canonical paths.
+        self.directory = Path(self.temporary.name).resolve()
         self.source = self.directory / "source.png"
         image = Image.new("RGBA", (120, 80), (200, 50, 20, 255))
         image.paste((0, 0, 0, 0), (0, 0, 20, 20))
