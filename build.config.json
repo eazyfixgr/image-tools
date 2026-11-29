@@ -1,10 +1,7 @@
 {
-  "name": "ImageResizer",
+  "name": "ImageTools",
   "entry": "image_resizer.py",
   "spec": "",
   "icon": "",
-  "extraArgs": [
-    "--collect-all",
-    "tkinterdnd2"
-  ]
+  "extraArgs": []
 }

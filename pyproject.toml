@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "eazyfix-image-tools"
+description = "Local all-in-one desktop and command-line image toolkit"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{name = "Georgios Tsouchnikas (EazyFix)"}]
+dynamic = ["version", "dependencies"]
+
+[project.scripts]
+image-tools = "image_tools.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/eazyfixgr/image-tools"
+Issues = "https://github.com/eazyfixgr/image-tools/issues"
+
+[tool.setuptools.dynamic]
+version = {attr = "image_tools.__version__"}
+dependencies = {file = ["requirements.txt"]}
+
+[tool.setuptools.packages.find]
+include = ["image_tools*"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "B"]
